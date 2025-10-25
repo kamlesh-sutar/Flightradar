@@ -1,7 +1,8 @@
 package com.raw.ProjectA.consumer;
 
+import com.raw.ProjectA.service.AircraftDataService;
 import com.raw.ProjectA.service.FlightDataRecorder;
-import com.raw.ProjectA.vo.FlyData;
+import com.raw.ProjectA.vo.InAirFlightData;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.EnableKafka;
 import org.springframework.kafka.annotation.KafkaListener;
@@ -13,9 +14,12 @@ public class FlightDataConsumer {
 
     @Autowired
     private FlightDataRecorder  flightDataRecorder;
+    @Autowired
+    private AircraftDataService aircraftDataService;
     @KafkaListener(topics = "fly-data-topic", groupId = "flight-data-group")
-    public void consume(FlyData flyData) {
-        System.out.println("Consumed message: " + flyData.getAircraftId());
-        flightDataRecorder.record(flyData);
+    public void consume(InAirFlightData inAirFlightData) {
+        System.out.println("Consumed message: " + inAirFlightData.getAircraftId());
+        aircraftDataService.storeCurrentFlightLocation(inAirFlightData);
+        flightDataRecorder.record(inAirFlightData);
     }
 }

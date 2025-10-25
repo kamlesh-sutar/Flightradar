@@ -2,24 +2,33 @@ package com.raw.ProjectA.service;
 
 
 import com.raw.ProjectA.repository.RecordFlyDataRepository;
-import com.raw.ProjectA.vo.FlyData;
+import com.raw.ProjectA.vo.InAirFlightData;
+import com.raw.ProjectA.vo.GeoData;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Service;
-
-import static org.springframework.data.mongodb.core.aggregation.MergeOperation.UniqueMergeId.id;
 
 @Service
 public class FlightDataRecorder {
 
     @Autowired
+    private MongoTemplate mongoTemplate;
+    @Autowired
     private RecordFlyDataRepository recordFlyDataRepository;
-    public void record(FlyData flyData) {
-        recordFlyDataRepository.save(com.raw.ProjectA.model.FlyData.builder()
-                .aircraftId(flyData.getAircraftId())
-                .longitude(flyData.getLongitude())
-                .latitude(flyData.getLatitude())
-                .altitude(flyData.getAltitude())
-                .speed(flyData.getSpeed())
+    public void record(InAirFlightData inAirFlightData) {
+
+        Query query = new Query(Criteria.where("aircraftId").is(inAirFlightData.getAircraftId()));
+        Update update = new Update()
+                .setOnInsert("aircraftId", inAirFlightData.getAircraftId())
+                .set("speed", inAirFlightData.getSpeed())
+                .push("geoData", GeoData.builder()
+                .latitude(inAirFlightData.getLatitude())
+                .longitude(inAirFlightData.getLongitude())
+                .altitude(inAirFlightData.getAltitude())
                 .build());
+        mongoTemplate.upsert(query, update, com.raw.ProjectA.model.FlyData.class);
     }
 }

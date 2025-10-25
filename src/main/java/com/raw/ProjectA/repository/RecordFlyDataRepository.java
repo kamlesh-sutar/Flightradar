@@ -5,3 +5,4 @@ import org.springframework.data.mongodb.repository.MongoRepository;
 
 public interface RecordFlyDataRepository extends MongoRepository<FlyData, Long> {
 }
+

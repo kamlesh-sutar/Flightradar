@@ -1,5 +1,6 @@
 package com.raw.ProjectA.vo;
 
+import lombok.Builder;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
@@ -7,11 +8,10 @@ import lombok.Setter;
 @Data
 @Getter
 @Setter
-public class FlyData {
+@Builder
+public class GeoData {
 
-    private String aircraftId;
     private String longitude;
     private String latitude;
     private String altitude;
-    private String speed;
 }
