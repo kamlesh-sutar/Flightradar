@@ -19,7 +19,8 @@ import java.util.UUID;
 public class Flight {
 
     @Id
-    private UUID uuid;
+    @Builder.Default
+    private UUID uuid = UUID.randomUUID();
 
     private String fromAirport;
     private String toAirport;

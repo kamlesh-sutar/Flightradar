@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/flight")
 public class FlightController {
 
+
+
     @PostMapping
     public void createFlight(@Valid @RequestBody FlightVo flightVo) {
 

@@ -24,6 +24,7 @@ public class FlightDataRecorder {
         Update update = new Update()
                 .setOnInsert("aircraftId", inAirFlightData.getAircraftId())
                 .set("speed", inAirFlightData.getSpeed())
+                .set("uuid", inAirFlightData.getUuid())
                 .push("geoData", GeoData.builder()
                 .latitude(inAirFlightData.getLatitude())
                 .longitude(inAirFlightData.getLongitude())
