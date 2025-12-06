@@ -18,8 +18,6 @@ import java.util.UUID;
 @AllArgsConstructor
 public class FlightVo {
 
-    private UUID uuid;
-
     private String flightId;
     private String fromAirport;
     private String toAirport;

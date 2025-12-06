@@ -15,6 +15,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(
                 auth -> auth
                         .requestMatchers("/test/**").permitAll()
+                        .requestMatchers("/flight/**").permitAll()
                         .anyRequest().authenticated() // Allow all requests without authentication
         );
 

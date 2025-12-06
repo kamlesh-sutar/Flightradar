@@ -18,10 +18,6 @@ import java.util.UUID;
 @Document(collection = "flights")
 public class Flight {
 
-    @Id
-    @Builder.Default
-    private UUID uuid = UUID.randomUUID();
-
     private String fromAirport;
     private String toAirport;
     private String aircraftId;
