@@ -18,17 +18,10 @@ import java.util.UUID;
 @Document(collection = "flights")
 public class Flight {
 
+    private String id;
+    private String code;
     private String fromAirport;
     private String toAirport;
-    private String aircraftId;
-
-    /**
-     * UTC departure time
-     */
     private Instant departureTime;
-
-    private boolean isActive;
-    private boolean isCompleted;
-
     private FlightStatus status;
 }

@@ -11,7 +11,7 @@ import java.util.UUID;
 @Setter
 public class InAirFlightData {
 
-    private UUID uuid;
+    private UUID flightId;
     private String aircraftId;
     private String longitude;
     private String latitude;

@@ -1,0 +1,7 @@
+--- 1 Jan 2026 ---
+Agenda : consumers
+
+1. Test consumer for large set of data
+2. Configure local kafka consumer to produce large data
+3. How to secure kafka consumer from data ingested from uauth sources. And verify data is valid
+4. Check if messages are consumed by sequence for a aircraft.

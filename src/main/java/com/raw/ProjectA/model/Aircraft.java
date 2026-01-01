@@ -25,5 +25,5 @@ public class Aircraft {
     private String serialNo;
 
     private Boolean isFlying = false;
-
+    private Flight currentFlight;
 }
