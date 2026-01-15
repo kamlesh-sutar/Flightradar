@@ -15,10 +15,9 @@ public class WebSocketConfig implements WebSocketConfigurer {
         this.flightWebSocketHandler = flightWebSocketHandler;
     }
 
-
     @Override
     public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
-        registry.addHandler(flightWebSocketHandler, "flight-data")
+        registry.addHandler(flightWebSocketHandler, "/flight-data")
                 .setAllowedOrigins("*");
 
     }

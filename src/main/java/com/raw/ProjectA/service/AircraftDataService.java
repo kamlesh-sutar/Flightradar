@@ -37,5 +37,7 @@ public class AircraftDataService {
             mongoTemplate.upsert(query,  update, LiveGeoData.class);
         });
     }
+
+
 }
 

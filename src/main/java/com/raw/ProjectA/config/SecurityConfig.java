@@ -17,6 +17,7 @@ public class SecurityConfig {
                         .requestMatchers("/actuator/**").permitAll()
                         .requestMatchers("/test/**").permitAll()
                         .requestMatchers("/flight/**").permitAll()
+                        .requestMatchers("/flight-data/**").permitAll()
                         .anyRequest().authenticated() // Allow all requests without authentication
         );
 

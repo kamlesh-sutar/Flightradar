@@ -18,4 +18,5 @@ public class InAirFlightData {
     private String altitude;
     private String speed;
     private String type;
+    private String status;
 }

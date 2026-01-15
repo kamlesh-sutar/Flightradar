@@ -19,7 +19,7 @@ public class FlightDataConsumer {
     @KafkaListener(topics = "fly-data-topic", groupId = "flight-data-group")
     public void consume(InAirFlightData inAirFlightData) {
         System.out.println("Consumed message: " + inAirFlightData.getAircraftId());
-        flightDataRecorder.record(inAirFlightData);
         aircraftDataService.storeCurrentFlightLocation(inAirFlightData);
+        flightDataRecorder.record(inAirFlightData);
     }
 }

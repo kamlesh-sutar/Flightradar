@@ -16,11 +16,11 @@ public class FlightWebSocketHandler extends TextWebSocketHandler {
     protected void handleTextMessage(org.springframework.web.socket.WebSocketSession session, org.springframework.web.socket.TextMessage message) throws Exception {
         // Handle incoming WebSocket messages here
         String payload = message.getPayload();
+
         // Process the payload as needed
         System.out.println("Received message: " + payload);
 
         // Optionally, send a response back to the client
         session.sendMessage(new org.springframework.web.socket.TextMessage("Message received"));
     }
-
 }
