@@ -11,5 +11,5 @@ import java.util.List;
 @Repository
 public interface LiveGeoDataReposiitory extends MongoRepository<LiveGeoData, String> {
 
-    List<LiveGeoData> findLiveGeoDataNear(Point point, Distance maxDistance);
+    List<LiveGeoData> findByLocationNear(Point point, Distance maxDistance);
 }

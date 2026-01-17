@@ -1,7 +1,15 @@
---- 1 Jan 2026 ---
-Agenda : consumers
+--- 1 Jan 205 ---
 
 1. Test consumer for large set of data
-2. Configure local kafka consumer to produce large data
-3. How to secure kafka consumer from data ingested from uauth sources. And verify data is valid
-4. Check if messages are consumed by sequence for a aircraft.
+2. Configure local kafka producer to produce large data
+3. How to secure kafka consumer from data ingested from uauth sources.
+
+--- 10 Jan 2026 ---
+
+1. Make sure flight data is recorded in ordered manner. coordinates should not shuffle.
+
+--- 17 Jan 2026 ---
+
+1. Flight data validation
+  -- Store live location only for a active flight. Reject other data
+  -- Aircraft click API : Show traveline as user clicks on live aircraft
