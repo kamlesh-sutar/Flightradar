@@ -5,15 +5,33 @@ setlocal enabledelayedexpansion
 set "KAFKA_PATH=C:\kafka\bin\windows\kafka-console-producer.bat"
 set "KAFKA_BROKER=localhost:9092"
 set "TOPIC_NAME=fly-data-topic"
-set "COUNT=1000"
+set "AIRCRAFT_COUNT=1000"
+set "ITERATIONS=1000"
 set "DELAY_MS=10"
 
-echo Starting stream to Kafka topic: %TOPIC_NAME% with AircraftId as Key...
+echo Starting stream to Kafka topic: %TOPIC_NAME% with %AIRCRAFT_COUNT% aircrafts...
 
-:: Logic: We print "aircraftId:JSON_OBJECT" and tell Kafka to use ":" as the separator
-set "PS_CODE=$guid=[guid]::NewGuid().ToString(); $ac='AC-'+(Get-Random -Min 1000 -Max 9999); for($i=1;$i -le %COUNT%;$i++){ $o=[PSCustomObject]@{ flightId=$guid; aircraftId=$ac; longitude=((Get-Random -Min -1800000 -Max 1800000)/10000).ToString('F4'); latitude=((Get-Random -Min -900000 -Max 900000)/10000).ToString('F4'); altitude=(Get-Random -Min 10000 -Max 45000).ToString()+' ft'; speed=(Get-Random -Min 400 -Max 600).ToString()+' kts'; type='COMMERCIAL' }; $json=$o | ConvertTo-Json -Compress; Write-Output ($ac + ':' + $json); Start-Sleep -m %DELAY_MS% }"
+:: PowerShell code
+set "PS_CODE=$aircrafts = 1..%AIRCRAFT_COUNT% | ForEach-Object { 'AC-' + (1000 + $_) };"
+set "PS_CODE=%PS_CODE% for($i=1; $i -le %ITERATIONS%; $i++){"
+set "PS_CODE=%PS_CODE%   foreach($ac in $aircrafts){"
+set "PS_CODE=%PS_CODE%       $guid=[guid]::NewGuid().ToString();"
+set "PS_CODE=%PS_CODE%       $o=[PSCustomObject]@{"
+set "PS_CODE=%PS_CODE%           flightId=$guid;"
+set "PS_CODE=%PS_CODE%           aircraftId=$ac;"
+set "PS_CODE=%PS_CODE%           longitude=((Get-Random -Min -1800000 -Max 1800000)/10000).ToString('F4');"
+set "PS_CODE=%PS_CODE%           latitude=((Get-Random -Min -900000 -Max 900000)/10000).ToString('F4');"
+set "PS_CODE=%PS_CODE%           altitude=(Get-Random -Min 10000 -Max 45000).ToString() + ' ft';"
+set "PS_CODE=%PS_CODE%           speed=(Get-Random -Min 400 -Max 600).ToString() + ' kts';"
+set "PS_CODE=%PS_CODE%           type='COMMERCIAL'"
+set "PS_CODE=%PS_CODE%       };"
+set "PS_CODE=%PS_CODE%       $json=$o | ConvertTo-Json -Compress;"
+set "PS_CODE=%PS_CODE%       Write-Output ($ac + ':' + $json);"
+set "PS_CODE=%PS_CODE%   }"
+set "PS_CODE=%PS_CODE%   Start-Sleep -Milliseconds %DELAY_MS%"
+set "PS_CODE=%PS_CODE% }"
 
-:: Execute and tell Kafka to parse the key
+:: Execute and send to Kafka
 powershell -NoProfile -ExecutionPolicy Bypass -Command "& { %PS_CODE% }" | "%KAFKA_PATH%" --broker-list %KAFKA_BROKER% --topic %TOPIC_NAME% --property "parse.key=true" --property "key.separator=:"
 
 echo.

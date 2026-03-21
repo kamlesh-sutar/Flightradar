@@ -32,8 +32,8 @@ public class FlightWebSocketHandler extends TextWebSocketHandler {
         // Process the payload as needed
         System.out.println("Received message: " + payload);
 
-        List<LiveGeoData> nearByAircrafts = liveGeoDataService.getNearByAircraft(Double.parseDouble(jsonData.get("lat").toString()),
-                Double.parseDouble(jsonData.get("long").toString()),
+        List<LiveGeoData> nearByAircrafts = liveGeoDataService.getNearByAircraft(Double.parseDouble(jsonData.get("long").toString()),
+                Double.parseDouble(jsonData.get("lat").toString()),
                 Double.parseDouble(jsonData.get("maxDistance").toString()));
 
         // Optionally, send a response back to the client
