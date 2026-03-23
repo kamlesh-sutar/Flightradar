@@ -1,5 +1,5 @@
 
-FROM openjdk:17-slim AS build
+FROM eclipse-temurin:17-jdk-jammy AS build
 
 WORKDIR /app
 
@@ -7,7 +7,7 @@ COPY . .
 
 RUN ./mvnw clean package -DskipTests
 
-FROM openjdk:17-slim
+FROM eclipse-temurin:17-jdk-jammy
 
 WORKDIR /app
 
